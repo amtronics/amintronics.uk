@@ -1,0 +1,17 @@
+[Unit]
+Description=Publish the amintronics.uk website from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=amintronics-deploy
+Group=amintronics-deploy
+Environment="GIT_SSH_COMMAND=/usr/bin/ssh -i /var/lib/amintronics-deploy/read_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/var/lib/amintronics-deploy/known_hosts -o ConnectTimeout=10"
+ExecStart=/usr/local/libexec/amintronics-deploy
+TimeoutStartSec=120
+ProtectSystem=strict
+ReadWritePaths=/var/lib/amintronics-deploy /opt/caddy/conf/amintronics-public/releases
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
