@@ -1,124 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b100e">
-  <meta name="description" content="Amin’s personal site, with software projects and a browser version of Hokm.">
-  <link rel="canonical" href="https://amintronics.uk/">
-  <title>Amin · Amintronics</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b100e; --ink:#eef3eb; --muted:#adc0b2; --green:#a7fb75; --line:#304036; --mono:ui-monospace,"Cascadia Code",Consolas,monospace }
-    * { box-sizing:border-box }
-    body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.6 var(--mono) }
-    .shell { width:min(1120px,88vw); margin-inline:auto }
-    a { color:inherit; text-decoration:none }
-    a:focus-visible { outline:2px solid var(--green); outline-offset:5px }
-    header, footer { display:flex; align-items:center; justify-content:space-between; gap:1rem }
-    header { padding:23px 0; border-bottom:1px solid var(--line) }
-    .brand { display:inline-flex; align-items:center; gap:.75rem; font-weight:bold; letter-spacing:-.035em }
-    .mark { display:inline-grid; place-items:center; background:var(--green); color:var(--bg); width:32px; height:32px; border-radius:4px }
-    nav { display:flex; gap:clamp(1rem,3vw,2.4rem); font-size:.88rem }
-    nav a:hover, footer a:hover { color:var(--green); text-decoration:underline }
-    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding:clamp(70px,9vw,135px) 0 }
-    .prompt { color:var(--muted); font-size:.92rem; margin:0 0 1.2rem }
-    .prompt b,.path, .accent { color:var(--green) }
-    h1 { font:600 clamp(5rem,9.6vw,8.5rem)/.98 var(--mono); letter-spacing:-.09em; margin:0 }
-    .cursor { display:inline-block; width:.32em; height:.085em; background:var(--green); margin-left:.1em }
-    .intro { color:var(--muted); max-width:33ch; font-size:clamp(1.02rem,1.6vw,1.22rem); margin:1.45rem 0 1.75rem }
-    .button { display:inline-flex; align-items:center; gap:1.3rem; padding:.7rem 1.1rem; border-radius:4px; color:#142011; background:var(--green); font-weight:700; font-size:.9rem }
-    .button:hover { background:#c3ff9c }
-    .plot { margin:0; background:#101912; border:1px solid #374839; border-radius:8px; overflow:hidden; box-shadow:0 18px 60px #0003 }
-    figcaption { padding:.55rem 1rem; color:#adbaad; border-bottom:1px solid #304036; font-size:.75rem; display:flex; justify-content:space-between; align-items:center }
-    .dots { color:#749268; letter-spacing:3px }
-    canvas { display:block; width:100%; aspect-ratio:1.9; background:radial-gradient(ellipse at center,#1c311d,#0e160f 72%) }
-    section.content { border-top:1px solid var(--line); padding:clamp(28px,4vw,54px) 0; display:grid; grid-template-columns:minmax(150px,.55fr) 1.45fr; gap:5%; align-items:baseline }
-    h2 { font-size:1.02rem; font-weight:500; margin:0; color:var(--green) }
-    .content p { margin:0; max-width:60ch; color:var(--muted) }
-    .project { display:grid; grid-template-columns:46px 1fr auto; gap:1.05rem; align-items:center; padding:1.35rem; background:#111a14; border:1px solid var(--line); border-radius:6px }
-    .project:hover { border-color:var(--green); background:#172219 }
-    .suit { display:grid; place-items:center; width:46px; height:54px; border:1px solid #59744e; border-radius:4px; color:var(--green); font:1.75rem/1 Georgia,serif; transform:rotate(-6deg) }
-    .project strong,.project small { display:block }
-    .project strong { font-size:1.12rem }
-    .project small { color:var(--muted); margin-top:.12rem; line-height:1.5 }
-    .arrow { color:var(--green); font-size:1.35rem }
-    footer { border-top:1px solid var(--line); padding:1.25rem 0 2rem; color:var(--muted); font-size:.78rem }
-    @media (max-width:720px) {
-      .hero { grid-template-columns:1fr; padding:54px 0 42px; gap:32px }
-      .intro { max-width:40ch }
-      section.content { grid-template-columns:1fr; gap:1.25rem }
-    }
-    @media (max-width:420px) { .shell { width:90vw } nav { gap:.8rem; font-size:.75rem } .brand { gap:.4rem; font-size:.9rem } .project { padding:1rem; gap:.75rem } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';">
+    <title>Your Name - Developer</title>
+    <meta name="description" content="Software engineer building things on the internet">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yoursite.com/">
+    <meta property="og:title" content="Your Name - Developer">
+    <meta property="og:description" content="Software engineer building things on the internet">
+    <meta property="og:image" content="https://yoursite.com/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yoursite.com/">
+    <meta property="twitter:title" content="Your Name - Developer">
+    <meta property="twitter:description" content="Software engineer building things on the internet">
+    <meta property="twitter:image" content="https://yoursite.com/og-image.png">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
-  <div class="shell">
-    <header>
-      <a class="brand" href="#top"><span class="mark" aria-hidden="true">&gt;_</span>amintronics.uk</a>
-      <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a></nav>
-    </header>
+<body>
+    <!-- Terminal cursor effect -->
+    <div id="cursor-glow"></div>
+
+    <!-- Canvas background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Main content -->
     <main>
-      <section class="hero" aria-labelledby="name">
-        <div>
-          <p class="prompt"><b aria-hidden="true">$</b> whoami</p>
-          <h1 id="name">Amin<span class="cursor" aria-hidden="true"></span></h1>
-          <p class="intro">I build software for the web. Sometimes that means a game of cards.</p>
-          <a class="button" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure class="plot" aria-label="A green wireframe signal rising from a grid">
-          <figcaption><span><span class="accent">~/</span>signal.plot</span><span class="dots" aria-hidden="true">•••</span></figcaption>
-          <canvas width="880" height="464" aria-hidden="true"></canvas>
-        </figure>
-      </section>
-      <section id="about" class="content" aria-labelledby="about-title">
-        <h2 id="about-title">~/about.txt</h2>
-        <p>Amintronics is my home on the web. I keep my projects here so you can open them up and try them for yourself.</p>
-      </section>
-      <section id="projects" class="content" aria-labelledby="projects-title">
-        <h2 id="projects-title">~/projects/</h2>
-        <a class="project" href="https://hokm.amintronics.uk/"><span class="suit" aria-hidden="true">♠</span><span><strong>Hokm</strong><small>Play the Persian trick-taking card game in your browser.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-      </section>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="terminal-prompt">
+                <span class="prompt-symbol">$</span>
+                <span class="command">whoami</span>
+            </div>
+            <h1 class="name">Your Name</h1>
+            <p class="tagline">Software Engineer × Builder × Open Source</p>
+
+            <div class="links">
+                <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <a href="mailto:you@email.com">Email</a>
+                <a href="#projects">Projects</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <h2>> about.txt</h2>
+            <p>
+                I build software that solves real problems. Currently working on [current project/company],
+                previously at [previous company].
+            </p>
+            <p>
+                I love working with [your tech stack: JavaScript, Python, Go, etc.], and I'm passionate
+                about [your interests: open source, dev tools, etc.].
+            </p>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience">
+            <h2>> experience.log</h2>
+
+            <div class="job">
+                <div class="job-header">
+                    <h3>Senior Software Engineer</h3>
+                    <span class="date">2023 - Present</span>
+                </div>
+                <p class="company">Company Name</p>
+                <p>Building features that impact millions of users. Tech stack: React, Node.js, PostgreSQL.</p>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <h3>Software Engineer</h3>
+                    <span class="date">2021 - 2023</span>
+                </div>
+                <p class="company">Previous Company</p>
+                <p>Developed core platform features and improved performance by 50%.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <h2>> projects/</h2>
+
+            <div class="project">
+                <h3>
+                    <span class="folder-icon">📁</span>
+                    Project Name
+                    <a href="https://github.com/you/project" class="external-link" target="_blank">↗</a>
+                </h3>
+                <p>A cool project that does something awesome. Built with React and Node.js.</p>
+                <div class="tech-stack">
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>PostgreSQL</span>
+                </div>
+            </div>
+
+            <div class="project">
+                <h3>
+                    <span class="folder-icon">📁</span>
+                    Another Project
+                    <a href="https://github.com/you/project2" class="external-link" target="_blank">↗</a>
+                </h3>
+                <p>Open source tool used by 10k+ developers. Helps with X, Y, and Z.</p>
+                <div class="tech-stack">
+                    <span>TypeScript</span>
+                    <span>Python</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Writing Section -->
+        <section class="writing">
+            <h2>> writing/</h2>
+            <ul>
+                <li>
+                    <a href="#">How I Built X in 24 Hours</a>
+                    <span class="date">2026-01-15</span>
+                </li>
+                <li>
+                    <a href="#">Understanding Y: A Deep Dive</a>
+                    <span class="date">2025-12-10</span>
+                </li>
+                <li>
+                    <a href="#">My Development Setup in 2026</a>
+                    <span class="date">2025-11-20</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                <span class="prompt-symbol">$</span>
+                <span class="cursor-blink">_</span>
+            </p>
+        </footer>
     </main>
-    <footer><span>© Amin</span><a href="#top">Back to top ↑</a></footer>
-  </div>
-  <script>
-    // Project a damped wave onto an isometric grid, painting the far rows first.
-    const canvas = document.querySelector('canvas');
-    const pen = canvas.getContext('2d');
-    if (pen) {
-      const project = (x, y) => {
-        const radius = Math.hypot(x * 1.35, y * 1.35);
-        const height = 138 * Math.exp(-radius * radius * .16) * Math.cos(radius * 2.15);
-        return [440 + x * 56 + y * 34, 260 + y * 14 - x * 6 - height];
-      };
-      const steps = 72;
-      const rows = 54;
-      for (let row = 0; row < rows; row++) {
-        const y = -4 + row * 8 / rows;
-        const next = y + 8 / rows;
-        pen.beginPath();
-        for (let col = 0; col <= steps; col++) {
-          const point = project(-4.6 + col * 9.2 / steps, y);
-          if (col === 0) pen.moveTo(...point);
-          else pen.lineTo(...point);
-        }
-        for (let col = steps; col >= 0; col--) pen.lineTo(...project(-4.6 + col * 9.2 / steps, next));
-        pen.closePath();
-        pen.fillStyle = '#101b13';
-        pen.fill();
-        pen.strokeStyle = 'rgba(159,248,117,.75)';
-        pen.lineWidth = 1.35;
-        pen.stroke();
-        pen.strokeStyle = 'rgba(144,230,109,.38)';
-        pen.beginPath();
-        for (let col = 0; col <= steps; col += 2) {
-          const x = -4.6 + col * 9.2 / steps;
-          pen.moveTo(...project(x, y));
-          pen.lineTo(...project(x, next));
-        }
-        pen.stroke();
-      }
-    }
-  </script>
+
+    <script src="script.js"></script>
 </body>
 </html>
