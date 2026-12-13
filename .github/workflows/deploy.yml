@@ -1,0 +1,45 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Publish this commit on the VPS
+        env:
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+        run: |
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/amintronics-key.XXXXXXXX")
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          unset DEPLOY_KEY
+          ssh -T -i "$key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o ConnectTimeout=12 -o StrictHostKeyChecking=yes \
+            -o HostKeyAlias=amintronics-vps -o UserKnownHostsFile=deploy/known_hosts \
+            "ubuntu@$VPS_HOST" "$GITHUB_SHA"
+
+      - name: Verify the live homepage
+        run: |
+          set -o pipefail
+          curl --fail --silent --show-error --max-time 20 --retry 2 \
+            "https://amintronics.uk/?revision=$GITHUB_SHA" | cmp public/index.html -
+          printf 'Published `%s` to [amintronics.uk](https://amintronics.uk/).\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

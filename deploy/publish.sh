@@ -6,12 +6,22 @@ state=/var/lib/amintronics-deploy
 repo="$state/site.git"
 releases=/opt/caddy/conf/amintronics-public/releases
 
-# Serialize scheduled and manual deployments.
+if [[ $# -ne 1 || ! "$1" =~ ^[0-9a-f]{40}$ ]]; then
+    echo 'Expected a Git commit SHA.' >&2
+    exit 2
+fi
+expected=$1
+
+# Serialize release changes across workflow runs.
 exec 9>"$state/deploy.lock"
 flock 9
 
 git --git-dir="$repo" fetch --quiet --no-tags --depth=1 origin '+refs/heads/main:refs/remotes/origin/main'
 revision=$(git --git-dir="$repo" rev-parse 'refs/remotes/origin/main^{commit}')
+if [[ "$revision" != "$expected" ]]; then
+    echo "The current main commit is $revision, superseding $expected." >&2
+    exit 1
+fi
 previous=$(readlink "$releases/current" || true)
 if [[ "$previous" == "$revision" ]]; then
     exit 0
