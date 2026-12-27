@@ -95,6 +95,7 @@ main {
 }
 
 .tagline {
+    text-wrap: balance;
     font-size: 1.5rem;
     color: var(--text-secondary);
     margin-bottom: 2.5rem;
